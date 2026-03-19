@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DelayCost Lab</title>
+    <meta
+      name="description"
+      content="DelayCost Lab helps freelancers, consultants, and agencies turn a client's stalled problem into a cleaner cost-of-delay estimate, urgency angle, proposal note, and follow-up copy."
+    />
+    <meta property="og:title" content="DelayCost Lab" />
+    <meta
+      property="og:description"
+      content="Generate a cost-of-delay summary, urgency email, call opener, and proposal note for stalled deals."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="canvas">
+      <header class="hero">
+        <section class="hero__copy">
+          <p class="eyebrow">Urgency framing without fake scarcity</p>
+          <h1>DelayCost Lab</h1>
+          <p class="hero__lede">
+            Turn a stalled problem into a grounded cost-of-delay estimate, sharper follow-up
+            message, and proposal-ready urgency note.
+          </p>
+          <div class="hero__chips">
+            <span>Cost-of-delay</span>
+            <span>Urgency email</span>
+            <span>Call opener</span>
+            <span>Proposal note</span>
+            <span>Close plan</span>
+          </div>
+        </section>
+
+        <aside class="hero__aside">
+          <p class="hero__aside-label">Best for</p>
+          <ul>
+            <li>Stalled proposals</li>
+            <li>Slow internal approvals</li>
+            <li>Budget-delay conversations</li>
+            <li>Sales follow-ups with numbers</li>
+          </ul>
+        </aside>
+      </header>
+
+      <main class="layout">
+        <section class="panel panel--input">
+          <div class="panel__head">
+            <div>
+              <p class="section-label">Input</p>
+              <h2>Delay Setup</h2>
+            </div>
+            <button id="sampleButton" class="button button--ghost" type="button">Load sample</button>
+          </div>
+
+          <form id="delayForm" class="form-grid">
+            <label class="field field--wide">
+              <span>What problem is still unresolved?</span>
+              <textarea
+                id="problem"
+                name="problem"
+                rows="3"
+                placeholder="Inbound demo volume is fine, but weak qualification is wasting sales time and slowing close rate."
+                required
+              ></textarea>
+            </label>
+
+            <label class="field">
+              <span>Who is affected?</span>
+              <input
+                id="team"
+                name="team"
+                type="text"
+                placeholder="Sales team and growth lead"
+                required
+              />
+            </label>
+
+            <label class="field">
+              <span>Main KPI at risk</span>
+              <input
+                id="kpi"
+                name="kpi"
+                type="text"
+                placeholder="Qualified demos booked per month"
+                required
+              />
+            </label>
+
+            <label class="field">
+              <span>Monthly value at stake (USD)</span>
+              <input
+                id="monthlyValue"
+                name="monthlyValue"
+                type="number"
+                min="0"
+                step="100"
+                placeholder="12000"
+                required
+              />
+            </label>
+
+            <label class="field">
+              <span>Estimated delay in weeks</span>
+              <input
+                id="delayWeeks"
+                name="delayWeeks"
+                type="number"
+                min="1"
+                step="1"
+                placeholder="6"
+                required
+              />
+            </label>
+
+            <label class="field">
+              <span>Offer or fix you are proposing</span>
+              <input
+                id="offer"
+                name="offer"
+                type="text"
+                placeholder="Messaging rewrite plus qualification funnel refresh"
+                required
+              />
+            </label>
+
+            <label class="field">
+              <span>Decision blocker</span>
+              <input
+                id="blocker"
+                name="blocker"
+                type="text"
+                placeholder="Waiting on leadership alignment"
+                required
+              />
+            </label>
+
+            <label class="field">
+              <span>Tone</span>
+              <select id="tone" name="tone">
+                <option value="direct">Direct</option>
+                <option value="strategic">Strategic</option>
+                <option value="calm">Calm</option>
+                <option value="supportive">Supportive</option>
+              </select>
+            </label>
+
+            <div class="form-actions">
+              <button class="button" type="submit">Build delay pack</button>
+              <button id="resetButton" class="button button--ghost" type="reset">Reset</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel panel--output">
+          <div class="panel__head">
+            <div>
+              <p class="section-label">Output</p>
+              <h2>Delay Pack</h2>
+            </div>
+            <button id="copyButton" class="button button--ghost" type="button">Copy all</button>
+          </div>
+
+          <div class="cards">
+            <article class="card">
+              <p class="card__label">Delay estimate</p>
+              <p id="delayEstimate" class="muted">The delay estimate will appear here.</p>
+            </article>
+
+            <article class="card">
+              <p class="card__label">Urgency angle</p>
+              <p id="urgencyAngle" class="muted">A cleaner urgency angle will appear here.</p>
+            </article>
+
+            <article class="card card--full">
+              <p class="card__label">Follow-up email</p>
+              <pre id="followupEmail" class="output muted">The follow-up email will appear here.</pre>
+            </article>
+
+            <article class="card">
+              <p class="card__label">Call opener</p>
+              <p id="callOpener" class="muted">The call opener will appear here.</p>
+            </article>
+
+            <article class="card card--full">
+              <p class="card__label">Proposal note</p>
+              <pre id="proposalNote" class="output muted">The proposal note will appear here.</pre>
+            </article>
+
+            <article class="card">
+              <p class="card__label">Close plan</p>
+              <p id="closePlan" class="muted">The close plan will appear here.</p>
+            </article>
+
+            <article class="card">
+              <p class="card__label">Settlement wallet</p>
+              <div class="wallet-box">
+                <code id="walletAddress">0xB3e9568A9cbB624403743340358c85CCce130893</code>
+                <button id="walletButton" class="button button--ghost button--small" type="button">
+                  Copy wallet
+                </button>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
